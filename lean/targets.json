@@ -24,6 +24,30 @@
           "value": "这一猜想检验由初等乘积构造的权重是否既无法逐点提高，也无法在任意尾部统一提高，并且在加权和有限时只有零序列能取等号。"
         }
       },
+      "review": {
+        "boundary_cases": "The encoding includes ℓ=1 with an empty product and the boundary n=ℓ. The denominator is positive there, n<0 uses zero extension, and the signed power has an explicit zero branch. The tail includes m=ℓ and requires ε>0.",
+        "correspondence": {
+          "conclusion": "The specified real sequence is nonnegative, bounds the weighted sum by the energy on H_0^ℓ, is critical and non-attainable, and admits a strict tail witness for every admissible m and ε.",
+          "correspondence": "Tail indices k correspond to n=ℓ+k. Real powers encode the norm powers, finite-support sums use tsum, and two HasSum hypotheses at a shared real total express finite equality.",
+          "definitions": "Equations (2.2)–(2.3) give the differences and signed power. Equations (2.16)–(2.17) give the alternative parameter and weight. Definitions 2.1–2.2 give the weight condition and three optimality properties.",
+          "hypotheses": "The parameter range is ℓ≥1 and p>1. Integer-indexed complex tests vanish below their prescribed threshold. Finite support is imposed where the source uses H_0, and equality on H^ℓ requires a finite weighted sum.",
+          "reviewer": "site-review-S1NKgkPwJ5qRL2pz4EJwoLABAtVWNbve1fKYirHmDNk",
+          "scope": "The registered positive proposition is Conjecture 5.6(i), with authorship from the fixed arXiv paper. Parts (ii) and (iii) address the classical pointwise comparison and the expansion coefficients, respectively.",
+          "source_statement": "ArXiv:2605.25238v1, Conjecture 5.6(i), p. 28, asks for optimality of the alternative discrete p-Hardy–Rellich–Birman weight for every positive integer order and every real p>1."
+        },
+        "dependencies": "The frozen definitions use Mathlib real powers, complex norms, finite products, function support and iteration, tsum and HasSum. The source scope uses the standing hypotheses of §2.1 and the named definitions, without imposing the sufficient conditions of Theorem 2.8.",
+        "domains": "The order and tail offsets are natural numbers, p and ε are real, weights and the alternative parameter are real-valued, and testing sequences are functions from the integers to the complex numbers.",
+        "evidence": {
+          "audit_sha256": "bb5b6e783f7d8ccf545866a7a2583e67c84fb0646d979e6cf6c42fd64caf58a2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c5d37536ab37cf28bf396125547e2d58333a58118cb133baab582ef3538e0da8"
+        },
+        "nonvacuity": "The range includes ℓ=1 and p=2. Singleton-supported tests are available at every admissible threshold, equality at zero is permitted, and zero cannot satisfy the strict tail-witness inequality.",
+        "preparer": "site-publication-e7b30268f45f820049f3e92abb068cb1462eaa74",
+        "reviewer": "site-review-S1NKgkPwJ5qRL2pz4EJwoLABAtVWNbve1fKYirHmDNk",
+        "source_sha256": "6f7c3626574abdcde39e16cd4571cdb983c2a471d1162df890baa17d30f25f76",
+        "target_digest": "96d477592b8ba699508d3c75f7cafed8675630543c1f9066fd45e7e3d9c09f20"
+      },
       "source": {
         "authors": [
           "František Štampach",
@@ -35,7 +59,7 @@
         "revision": "e7b30268f45f820049f3e92abb068cb1462eaa74",
         "sha256": "6f7c3626574abdcde39e16cd4571cdb983c2a471d1162df890baa17d30f25f76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "96d477592b8ba699508d3c75f7cafed8675630543c1f9066fd45e7e3d9c09f20"
     }
   }
