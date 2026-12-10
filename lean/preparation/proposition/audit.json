@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order 1 is included, order 0 is excluded, and p = 1 is excluded. Values between 1 and 2 and nonintegral p above 2 are included.",
+      "clause": "parameters",
+      "conclusion": "The consequent asserts that the alternative weight is optimal at each admissible parameter pair, which is the positive proposition asked in part (i).",
+      "definitions": "The alternativeBirmanWeight expression instantiates the optimality predicate with the specific sequence from equations (2.16)–(2.17).",
+      "dependencies": "The universal proposition uses the specified alternative weight and the full predicate from Definitions 2.1–2.2.",
+      "hypotheses": "The hypotheses 0 < order and 1 < p encode exactly the standing assumptions in (2.1) and the preamble of Conjecture 5.6.",
+      "nonvacuity": "There are admissible pairs such as order 1 with p = 2, and the quantifiers also include pairs outside the ranges of Theorem 5.1.",
+      "quantifiers": "The outer universal binders range over every natural order and every real exponent, with implications restricting them to ℓ ≥ 1 and p > 1.",
+      "scope_and_credit": "The full quantifier scope comes from Štampach and Waclawek, arXiv:2605.25238v1, Conjecture 5.6(i), p. 28.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index n = start is free, and negative indices are forced to vanish for all thresholds used by the target.",
+      "clause": "sequence-domains",
+      "conclusion": "The sequence side conditions select precisely the paper’s zero-extended half-line domains at thresholds ℓ and m.",
+      "definitions": "Integer-indexed complex functions vanishing below start represent H^start. Finite function support cuts out the subspace H_0^start.",
+      "dependencies": "The finite-support requirements are supplied by isBirmanWeight and the tail conjunct of isOptimalBirmanWeight.",
+      "hypotheses": "Vanishing below the start is required throughout. The inequality and tail witness require finite support. General equality is considered on all of H^ℓ.",
+      "nonvacuity": "The zero sequence and a sequence supported only at the start both satisfy the zero-below predicate and the finite-support restriction.",
+      "quantifiers": "The predicate quantifies over every integer index n, and the weight and tail clauses supply the corresponding lower threshold.",
+      "scope_and_credit": "The sequence spaces are introduced by the authors in §2.1 immediately after equation (2.2), on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit zero branch gives zero even when a−1 is negative. The gradient is also instantiated on complex test sequences for the energy.",
+      "clause": "differences-and-power",
+      "conclusion": "The definitions yield the difference signs and the real restriction of the paper’s signed power, including its zero value.",
+      "definitions": "The gradient subtracts the value at n−1, and the divergence subtracts the value at n from the value at n+1. The signed power multiplies x by |x| to the exponent a−1.",
+      "dependencies": "alternativeBirmanWeight forms the signed power of the iterated gradient pointwise and then iterates the real forward difference.",
+      "hypotheses": "Use of the signed power at a = p−1 has a positive exponent parameter, and its input is real because the parameter sequence and its differences are real.",
+      "nonvacuity": "The integer indexing supplies both adjacent positions at every argument. The power is defined on zero, negative and positive real inputs.",
+      "quantifiers": "Gradient and divergence act at each integer index. The order parameter determines the number of iterates on the appropriate sequence.",
+      "scope_and_credit": "The authors define these operators in (2.2)–(2.3), pp. 3–4. Only the real restriction of the signed power is needed for the weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The product is empty when ℓ=1. At n=0 the power exponent is positive. At 1≤n<ℓ one product factor is zero.",
+      "clause": "parameter-sequence",
+      "conclusion": "The resulting parameter is the elementary product sequence ĝ from equation (2.16), with the same values on the entire integer domain.",
+      "definitions": "The shift j ↦ j+1 sends Finset.range (order−1) exactly to the product indices 1 through ℓ−1, and Real.rpow uses exponent 1−1/p.",
+      "dependencies": "The parameter uses the integer-to-real coercion, the finite product, and real powers on the nonnegative branch.",
+      "hypotheses": "The power branch evaluates n ≥ 0 under p > 1. The other branch imposes the zero extension at negative integers.",
+      "nonvacuity": "At every n≥ℓ the base n and all product factors are positive, so the denominator formed from the parameter is nonzero.",
+      "quantifiers": "For every admissible (ℓ,p), the parameter is evaluated at all integer n, including the negative indices reached by the gradient.",
+      "scope_and_credit": "Equation (2.16), p. 9, defines this alternative parameter. Equation (2.10) defines the parameter for the original weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the formula uses n=ℓ, where the denominator is positive. The backward differences may use zero-extended values.",
+      "clause": "alternative-weight",
+      "conclusion": "The Lean function gives precisely the paper’s ratio (2.17), with the operator from (2.3) applied to ĝ in (2.16).",
+      "definitions": "The numerator is (−1)^ℓ times div^ℓ of the pointwise signed (p−1)-power of ∇^ℓĝ, evaluated at n. The denominator is ĝ_n raised to p−1.",
+      "dependencies": "The function uses birmanTailIndex, alternativeBirmanParameter, both difference operators and birmanSignedPower in the order prescribed by (2.3).",
+      "hypotheses": "The weight is evaluated on the tail under ℓ≥1 and p>1. The parameter and the nonlinear expression used in the numerator are real.",
+      "nonvacuity": "Every tail index has a positive denominator, so the stipulated real quotient represents the ordinary quotient throughout the domain.",
+      "quantifiers": "Each k in ℕ gives one index n = ℓ+k, and this bijection covers all integers n≥ℓ in the paper’s weight sequence.",
+      "scope_and_credit": "The explicit alternative weight is attributed to the paper’s equations (2.16)–(2.17), p. 9, and is the subject of Conjecture 5.6(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formulas include n=ℓ. At u=0 both sums are zero, and real powers of zero use the stipulated range p>1.",
+      "clause": "weight-inequality",
+      "conclusion": "Lean’s weighted sum ≤ energy sum expresses the displayed E(u) ≥ W_w(u), together with the separate nonnegativity conjunct.",
+      "definitions": "The two sums use exactly the real p-th powers of the complex norms in E and W, with the weight multiplying the latter and both sums starting at n=ℓ.",
+      "dependencies": "The finite support of the test and of its iterated differences makes the real tsum expressions equal to the finite sums in (2.4).",
+      "hypotheses": "The test functions vanish below ℓ and have finite support. Since the gradient is a finite combination of shifts, its ℓ-fold iterate also has finite support.",
+      "nonvacuity": "A singleton-supported complex sequence at any n≥ℓ is admissible, and its energy and weighted terms have finite sums.",
+      "quantifiers": "The predicate requires nonnegativity at every tail index and the sum inequality for every complex test function with the prescribed support.",
+      "scope_and_credit": "Definition 2.1 and equation (2.4), p. 4, define the weight. Part (i) demands this condition as part of optimality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Domination includes the first tail index n=ℓ and all subsequent indices. There is no strict inequality premise.",
+      "clause": "criticality",
+      "conclusion": "The conclusion competitor = weight is the paper’s assertion that there is no distinct admissible pointwise dominator.",
+      "definitions": "isBirmanWeight applies the same weight condition to the competitor at the same order and exponent. Equality of functions means agreement at every index.",
+      "dependencies": "The competitor inherits the weight inequality on H_0^ℓ and nonnegativity through isBirmanWeight.",
+      "hypotheses": "The competitor must be a valid weight and satisfy weight k ≤ competitor k for all k, allowing equality at some or all positions.",
+      "nonvacuity": "The weight itself qualifies as a competitor under the initial isBirmanWeight conjunct and reflexive pointwise domination.",
+      "quantifiers": "Every real sequence on the tail is considered as a potential competitor, with domination required at each tail index.",
+      "scope_and_credit": "This is criticality in Definition 2.2(i), p. 5, with its explanatory interpretation in Remark 2.3(i).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite support and ℓ^p membership are absent as hypotheses. A common finite real sum rules out equality of two divergent series.",
+      "clause": "non-attainability",
+      "conclusion": "Any sequence meeting these hypotheses equals the zero function on ℤ, as required for non-attainability.",
+      "definitions": "Two HasSum hypotheses at a shared real total express convergence of both series to the same finite value.",
+      "dependencies": "Nonnegativity of energy and of the weighted terms under isBirmanWeight makes finiteness in (2.4) correspond to real summability.",
+      "hypotheses": "The sequence belongs to H^ℓ. The weighted sum is finite and the equal energy sum therefore has that finite value as well.",
+      "nonvacuity": "The zero sequence has common sum zero, and the hypotheses also test any other sequence attaining equality with a finite weighted sum.",
+      "quantifiers": "The clause quantifies over every complex sequence vanishing below ℓ and every proposed common finite real sum.",
+      "scope_and_credit": "Definition 2.2(ii), p. 5, uses H^ℓ. Theorem 5.1 states the weaker H_0^ℓ result in its specified ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold m=ℓ is included, and ε=0 is excluded. A strict inequality is required even arbitrarily far along the tail.",
+      "clause": "tail-optimality",
+      "conclusion": "The witness must satisfy E(u) < (1+ε)W_w(u), with the strict inequality and the factor on the weighted sum.",
+      "definitions": "birmanZeroBelow m and finite support implement H_0^m, with both sums still beginning at the weight’s original threshold ℓ.",
+      "dependencies": "The gradient preserves finite support. The energy and weight sums are thus the finite sums required for a witness in H_0^m.",
+      "hypotheses": "Since ℓ is positive, all admissible integer thresholds m in the manuscript are represented by natural numbers. The witness has finite support.",
+      "nonvacuity": "The zero sequence gives two zero sums and fails the strict inequality, so the existential witness must be nonzero.",
+      "quantifiers": "For every threshold m≥ℓ and every positive real ε, the target requires an existential witness u.",
+      "scope_and_credit": "This is the strict witness condition in Definition 2.2(iii), p. 5, as used in Conjecture 5.6(i).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c5d37536ab37cf28bf396125547e2d58333a58118cb133baab582ef3538e0da8",
+  "repository": "lean4human/L4H-20261210-065342-8328-StampachWaclawekAlternativeBirmanWeightOptimality",
+  "reviewer_operation": "site-review-S1NKgkPwJ5qRL2pz4EJwoLABAtVWNbve1fKYirHmDNk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean carry the entire positive proposition of Conjecture 5.6(i). The nine clauses track the universal parameters, complex sequence spaces, differences and signed power, alternative parameter, alternative weight, and each of the four obligations comprising the weight condition and full optimality. The finite equality argument covers H^ℓ, while the two finite-support clauses use the source’s H_0 domains. The adjacent pointwise comparison and expansion clauses are separately stated as 5.6(ii) and 5.6(iii).",
+  "source_digest": "6f7c3626574abdcde39e16cd4571cdb983c2a471d1162df890baa17d30f25f76",
+  "target_id": "proposition"
+}
