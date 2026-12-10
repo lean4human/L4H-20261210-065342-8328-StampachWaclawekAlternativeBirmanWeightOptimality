@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065342-8328-StampachWaclawekAlternativeBirmanWeightOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $\\tilde\\rho^{(\\ell,p)}$ an optimal discrete $p$-Hardy–Rellich–Birman weight for every positive integer $\\ell$ and every real $p>1$?\n\nFor a real sequence $w=(w_n)_{n\\ge\\ell}$, write\n$$\nE(u)=\\sum_{n=\\ell}^{\\infty}|(\\nabla^\\ell u)_n|^p,\\qquad\nW_w(u)=\\sum_{n=\\ell}^{\\infty}w_n|u_n|^p.\n$$\nBeing a weight means that $w_n\\ge0$ for all $n\\ge\\ell$ and $E(u)\\ge W_w(u)$ for every $u\\in H_0^\\ell$. Optimality requires all three properties below.\n\n1. **Criticality.** Every weight $v$ with $v_n\\ge w_n$ for all $n\\ge\\ell$ satisfies $v=w$.\n2. **Non-attainability.** If $u\\in H^\\ell$, $W_w(u)<\\infty$, and $E(u)=W_w(u)$, then $u=0$.\n3. **Optimality near infinity.** For every integer $m\\ge\\ell$ and every $\\varepsilon>0$, there is $u\\in H_0^m$ with $E(u)<(1+\\varepsilon)W_w(u)$.",
+          "title": "Štampach–Waclawek Conjecture 5.6(i) on optimality of the alternative Birman weight",
+          "value": "The conjecture asks whether the elementary product parameter yields a weight that admits neither a pointwise increase nor a uniform improvement on any tail, and whose inequality has no nonzero sequence attaining equality with a finite weighted sum."
+        },
+        "zh": {
+          "statement": "对每个正整数 $\\ell$ 和每个实数 $p>1$，$\\tilde\\rho^{(\\ell,p)}$ 是否都是最优的离散 $p$-哈代–雷利希–比尔曼权重？\n\n对实序列 $w=(w_n)_{n\\ge\\ell}$，记\n$$\nE(u)=\\sum_{n=\\ell}^{\\infty}|(\\nabla^\\ell u)_n|^p,\\qquad\nW_w(u)=\\sum_{n=\\ell}^{\\infty}w_n|u_n|^p.\n$$\n$w$ 是权重，意即对所有 $n\\ge\\ell$ 有 $w_n\\ge0$，并且对每个 $u\\in H_0^\\ell$ 有 $E(u)\\ge W_w(u)$。最优性要求同时满足以下三项。\n\n1. **临界性。** 任何对所有 $n\\ge\\ell$ 都满足 $v_n\\ge w_n$ 的权重 $v$，必满足 $v=w$。\n2. **不可达性。** 若 $u\\in H^\\ell$，$W_w(u)<\\infty$，且 $E(u)=W_w(u)$，则 $u=0$。\n3. **无穷远处最优性。** 对每个整数 $m\\ge\\ell$ 和每个 $\\varepsilon>0$，存在 $u\\in H_0^m$ 使得 $E(u)<(1+\\varepsilon)W_w(u)$。",
+          "title": "Štampach–Waclawek 猜想 5.6(i) 关于替代比尔曼权重的最优性",
+          "value": "这一猜想检验由初等乘积构造的权重是否既无法逐点提高，也无法在任意尾部统一提高，并且在加权和有限时只有零序列能取等号。"
+        }
+      },
+      "source": {
+        "authors": [
+          "František Štampach",
+          "Jakub Waclawek"
+        ],
+        "locator": "Conjecture 5.6(i), p. 28. The parameter sequence and weight are defined in (2.16)–(2.17), p. 9, using (2.2)–(2.3), pp. 3–4. Definitions 2.1–2.2, pp. 4–5, specify optimality.",
+        "path": "README.md",
+        "prior_credit": "František Štampach and Jakub Waclawek posed Conjecture 5.6(i) and established partial results in the same paper. Remark 5.5, p. 28, establishes full optimality for $\\ell=1$ and $p>1$, and for every positive integer order when $p\\ge2$ is an integer. Theorem 5.1, p. 26, proves that the sequence is a weight and is critical, non-attainable in $H_0^\\ell$, and optimal near infinity if $p\\ge2$ is an integer, if $\\ell\\in\\{3,4,5,6,7\\}$ and $p>2$, or if $\\ell\\in\\{1,2\\}$ and $p>1$.",
+        "revision": "e7b30268f45f820049f3e92abb068cb1462eaa74",
+        "sha256": "6f7c3626574abdcde39e16cd4571cdb983c2a471d1162df890baa17d30f25f76"
+      },
+      "state": "preparing",
+      "target_digest": "96d477592b8ba699508d3c75f7cafed8675630543c1f9066fd45e7e3d9c09f20"
+    }
+  }
 }
