@@ -2,6 +2,10 @@ import Mathlib
 
 open scoped BigOperators
 
+private def birmanIterate {α : Type*} (f : α → α) : ℕ → α → α
+  | 0, x => x
+  | n + 1, x => f (birmanIterate f n x)
+
 private def birmanBackwardDifference {R : Type*} [Sub R]
     (u : ℤ → R) (n : ℤ) : R :=
   u n - u (n - 1)
@@ -30,8 +34,8 @@ private noncomputable def alternativeBirmanWeight (order : ℕ) (p : ℝ)
   let n := birmanTailIndex order k
   let g := alternativeBirmanParameter order p
   let flux := fun m =>
-    birmanSignedPower (Function.iterate birmanBackwardDifference order g m) (p - 1)
-  (-1 : ℝ) ^ order * Function.iterate birmanForwardDifference order flux n /
+    birmanSignedPower (birmanIterate birmanBackwardDifference order g m) (p - 1)
+  (-1 : ℝ) ^ order * birmanIterate birmanForwardDifference order flux n /
     Real.rpow (g n) (p - 1)
 
 private def birmanZeroBelow (start : ℕ) (u : ℤ → ℂ) : Prop :=
@@ -39,7 +43,7 @@ private def birmanZeroBelow (start : ℕ) (u : ℤ → ℂ) : Prop :=
 
 private noncomputable def birmanEnergyTerm (order : ℕ) (p : ℝ)
     (u : ℤ → ℂ) (k : ℕ) : ℝ :=
-  Real.rpow ‖Function.iterate birmanBackwardDifference order u (birmanTailIndex order k)‖ p
+  Real.rpow ‖birmanIterate birmanBackwardDifference order u (birmanTailIndex order k)‖ p
 
 private noncomputable def birmanWeightedTerm (order : ℕ) (p : ℝ)
     (weight : ℕ → ℝ) (u : ℤ → ℂ) (k : ℕ) : ℝ :=

@@ -35,6 +35,31 @@ $$
 $$
 where the signed power acts pointwise before the $\ell$-fold divergence.
 
+## Source attribution
+
+Authors: František Štampach, Jakub Waclawek
+
+Location: Conjecture 5.6(i), p. 28. The parameter sequence and weight are defined in (2.16)–(2.17), p. 9, using (2.2)–(2.3), pp. 3–4. Definitions 2.1–2.2, pp. 4–5, specify optimality.
+
+František Štampach and Jakub Waclawek posed Conjecture 5.6(i) and established partial results in the same paper. Remark 5.5, p. 28, establishes full optimality for $\ell=1$ and $p>1$, and for every positive integer order when $p\ge2$ is an integer. Theorem 5.1, p. 26, proves that the sequence is a weight and is critical, non-attainable in $H_0^\ell$, and optimal near infinity if $p\ge2$ is an integer, if $\ell\in\{3,4,5,6,7\}$ and $p>2$, or if $\ell\in\{1,2\}$ and $p>1$.
+
+Previous manuscript commit: `e7b30268f45f820049f3e92abb068cb1462eaa74`
+
+## 中文题面
+
+对每个正整数 $\ell$ 和每个实数 $p>1$，$\tilde\rho^{(\ell,p)}$ 是否都是最优的离散 $p$-哈代–雷利希–比尔曼权重？
+
+对实序列 $w=(w_n)_{n\ge\ell}$，记
+$$
+E(u)=\sum_{n=\ell}^{\infty}|(\nabla^\ell u)_n|^p,\qquad
+W_w(u)=\sum_{n=\ell}^{\infty}w_n|u_n|^p.
+$$
+$w$ 是权重，意即对所有 $n\ge\ell$ 有 $w_n\ge0$，并且对每个 $u\in H_0^\ell$ 有 $E(u)\ge W_w(u)$。最优性要求同时满足以下三项。
+
+1. **临界性。** 任何对所有 $n\ge\ell$ 都满足 $v_n\ge w_n$ 的权重 $v$，必满足 $v=w$。
+2. **不可达性。** 若 $u\in H^\ell$，$W_w(u)<\infty$，且 $E(u)=W_w(u)$，则 $u=0$。
+3. **无穷远处最优性。** 对每个整数 $m\ge\ell$ 和每个 $\varepsilon>0$，存在 $u\in H_0^m$ 使得 $E(u)<(1+\varepsilon)W_w(u)$。
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
