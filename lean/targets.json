@@ -32,11 +32,11 @@
         "locator": "Conjecture 5.6(i), p. 28. The parameter sequence and weight are defined in (2.16)–(2.17), p. 9, using (2.2)–(2.3), pp. 3–4. Definitions 2.1–2.2, pp. 4–5, specify optimality.",
         "path": "README.md",
         "prior_credit": "František Štampach and Jakub Waclawek posed Conjecture 5.6(i) and established partial results in the same paper. Remark 5.5, p. 28, establishes full optimality for $\\ell=1$ and $p>1$, and for every positive integer order when $p\\ge2$ is an integer. Theorem 5.1, p. 26, proves that the sequence is a weight and is critical, non-attainable in $H_0^\\ell$, and optimal near infinity if $p\\ge2$ is an integer, if $\\ell\\in\\{3,4,5,6,7\\}$ and $p>2$, or if $\\ell\\in\\{1,2\\}$ and $p>1$.",
-        "revision": "e7b30268f45f820049f3e92abb068cb1462eaa74",
-        "sha256": "6f7c3626574abdcde39e16cd4571cdb983c2a471d1162df890baa17d30f25f76"
+        "revision": "f39df9d8a5cbc569b987f89986af9a396ce15fd0",
+        "sha256": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949"
       },
       "state": "preparing",
-      "target_digest": "96d477592b8ba699508d3c75f7cafed8675630543c1f9066fd45e7e3d9c09f20"
+      "target_digest": "8b7f0fce637bafe53aafffd620d9341f1ea11dc019cbcdf93531937183792641"
     }
   }
 }
