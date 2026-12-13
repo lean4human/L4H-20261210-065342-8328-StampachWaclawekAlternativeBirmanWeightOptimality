@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "对每个正整数 $\\ell$ 和每个实数 $p>1$，$\\tilde\\rho^{(\\ell,p)}$ 是否都是最优的离散 $p$-哈代–雷利希–比尔曼权重？",
+      "id": "parameters-and-target",
+      "lean_fragment": "/-- Štampach and Waclawek, arXiv:2605.25238v1, Conjecture 5.6(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (order : ℕ) (p : ℝ), 0 < order → 1 < p →\n    isOptimalBirmanWeight order p (alternativeBirmanWeight order p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\ell$ be a positive integer and $p>1$ a real number. All test sequences are complex-valued and indexed by $\\mathbb Z$. For every integer $m\\ge\\ell$, let $H^m$ consist of the sequences vanishing at every $n<m$, and let $H_0^m$ be its finitely supported subspace.",
+      "id": "sequence-spaces",
+      "lean_fragment": "private def birmanZeroBelow (start : ℕ) (u : ℤ → ℂ) : Prop :=\n  ∀ n : ℤ, n < (start : ℤ) → u n = 0\n\nprivate noncomputable def birmanEnergyTerm (order : ℕ) (p : ℝ)\n    (u : ℤ → ℂ) (k : ℕ) : ℝ :=\n  Real.rpow ‖birmanIterate birmanBackwardDifference order u (birmanTailIndex order k)‖ p\n\nprivate noncomputable def birmanWeightedTerm (order : ℕ) (p : ℝ)\n    (weight : ℕ → ℝ) (u : ℤ → ℂ) (k : ℕ) : ℝ :=\n  weight k * Real.rpow ‖u (birmanTailIndex order k)‖ p\n\n-- Definition 2.1.\nprivate def isBirmanWeight (order : ℕ) (p : ℝ) (weight : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ weight k) ∧\n    ∀ u : ℤ → ℂ, birmanZeroBelow order u → (Function.support u).Finite →\n      (∑' k, birmanWeightedTerm order p weight u k) ≤\n        (∑' k, birmanEnergyTerm order p u k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $(\\nabla u)_n=u_n-u_{n-1}$ and $(\\operatorname{div}u)_n=u_{n+1}-u_n$. Write $\\nu^{\\langle a\\rangle}=\\nu|\\nu|^{a-1}$ for $\\nu\\ne0$ and $a>0$, with $0^{\\langle a\\rangle}=0$. Define",
+      "id": "differences-and-signed-power",
+      "lean_fragment": "private def birmanIterate {α : Type*} (f : α → α) : ℕ → α → α\n  | 0, x => x\n  | n + 1, x => f (birmanIterate f n x)\n\nprivate def birmanBackwardDifference {R : Type*} [Sub R]\n    (u : ℤ → R) (n : ℤ) : R :=\n  u n - u (n - 1)\n\nprivate noncomputable def birmanForwardDifference (u : ℤ → ℝ) (n : ℤ) : ℝ :=\n  u (n + 1) - u n\n\nprivate noncomputable def birmanSignedPower (x a : ℝ) : ℝ :=\n  if x = 0 then 0 else x * Real.rpow |x| (a - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\tilde g_n=n^{1-1/p}\\prod_{j=1}^{\\ell-1}(n-j)\\quad(n\\ge0),\\qquad \\tilde g_n=0\\quad(n<0).",
+      "id": "parameter-sequence",
+      "lean_fragment": "-- Equation (2.16), with the product indexed by j + 1.\nprivate noncomputable def alternativeBirmanParameter (order : ℕ) (p : ℝ)\n    (n : ℤ) : ℝ :=\n  if n < 0 then 0\n  else\n    Real.rpow (n : ℝ) (1 - 1 / p) *\n      (Finset.range (order - 1)).prod (fun j => (n : ℝ) - ((j : ℝ) + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the alternative weight\n$$\n\\tilde\\rho_n^{(\\ell,p)}\n=\\frac{(-1)^\\ell\\bigl[\\operatorname{div}^{\\ell}((\\nabla^\\ell\\tilde g)^{\\langle p-1\\rangle})\\bigr]_n}{\\tilde g_n^{p-1}}\n\\qquad(n\\ge\\ell),\n$$\nwhere the signed power acts pointwise before the $\\ell$-fold divergence.",
+      "id": "alternative-weight",
+      "lean_fragment": "-- Tail index k stands for the original index n = order + k.\nprivate def birmanTailIndex (order k : ℕ) : ℤ :=\n  (order : ℤ) + (k : ℤ)\n\n-- Equations (2.3) and (2.17).\nprivate noncomputable def alternativeBirmanWeight (order : ℕ) (p : ℝ)\n    (k : ℕ) : ℝ :=\n  let n := birmanTailIndex order k\n  let g := alternativeBirmanParameter order p\n  let flux := fun m =>\n    birmanSignedPower (birmanIterate birmanBackwardDifference order g m) (p - 1)\n  (-1 : ℝ) ^ order * birmanIterate birmanForwardDifference order flux n /\n    Real.rpow (g n) (p - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对实序列 $w=(w_n)_{n\\ge\\ell}$，记\n$$\nE(u)=\\sum_{n=\\ell}^{\\infty}|(\\nabla^\\ell u)_n|^p,\\qquad\nW_w(u)=\\sum_{n=\\ell}^{\\infty}w_n|u_n|^p.\n$$",
+      "id": "energy-and-weighted-sums",
+      "lean_fragment": "private noncomputable def birmanEnergyTerm (order : ℕ) (p : ℝ)\n    (u : ℤ → ℂ) (k : ℕ) : ℝ :=\n  Real.rpow ‖birmanIterate birmanBackwardDifference order u (birmanTailIndex order k)‖ p\n\nprivate noncomputable def birmanWeightedTerm (order : ℕ) (p : ℝ)\n    (weight : ℕ → ℝ) (u : ℤ → ℂ) (k : ℕ) : ℝ :=\n  weight k * Real.rpow ‖u (birmanTailIndex order k)‖ p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Being a weight means that $w_n\\ge0$ for all $n\\ge\\ell$ and $E(u)\\ge W_w(u)$ for every $u\\in H_0^\\ell$. Optimality requires all three properties below.",
+      "id": "weight-predicate",
+      "lean_fragment": "-- Definition 2.1.\nprivate def isBirmanWeight (order : ℕ) (p : ℝ) (weight : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ weight k) ∧\n    ∀ u : ℤ → ℂ, birmanZeroBelow order u → (Function.support u).Finite →\n      (∑' k, birmanWeightedTerm order p weight u k) ≤\n        (∑' k, birmanEnergyTerm order p u k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. **临界性。** 任何对所有 $n\\ge\\ell$ 都满足 $v_n\\ge w_n$ 的权重 $v$，必满足 $v=w$。",
+      "id": "criticality",
+      "lean_fragment": "    (∀ competitor : ℕ → ℝ, isBirmanWeight order p competitor →\n      (∀ k, weight k ≤ competitor k) → competitor = weight) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. **Non-attainability.** If $u\\in H^\\ell$, $W_w(u)<\\infty$, and $E(u)=W_w(u)$, then $u=0$.",
+      "id": "non-attainability",
+      "lean_fragment": "    (∀ (u : ℤ → ℂ) (total : ℝ), birmanZeroBelow order u →\n      HasSum (birmanWeightedTerm order p weight u) total →\n      HasSum (birmanEnergyTerm order p u) total → u = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. **无穷远处最优性。** 对每个整数 $m\\ge\\ell$ 和每个 $\\varepsilon>0$，存在 $u\\in H_0^m$ 使得 $E(u)<(1+\\varepsilon)W_w(u)$。",
+      "id": "near-infinity",
+      "lean_fragment": "    ∀ (m : ℕ) (ε : ℝ), order ≤ m → 0 < ε →\n      ∃ u : ℤ → ℂ, birmanZeroBelow m u ∧ (Function.support u).Finite ∧\n        (∑' k, birmanEnergyTerm order p u k) <\n          (1 + ε) * (∑' k, birmanWeightedTerm order p weight u k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f39df9d8a5cbc569b987f89986af9a396ce15fd0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states part (i) across the full order and exponent range. It specifies the alternative weight, the complex sequence spaces, the weight inequality and all three optimality properties, including finite equality for arbitrary admissible sequences.",
+      "credit": "František Štampach and Jakub Waclawek pose part one of Conjecture 5.6 on page 28. Remark 5.5 gives full optimality at order one for real exponents above one, and at every positive order for integer exponents at least two. Theorem 5.1 gives the weight property, criticality, nonattainment by finitely supported sequences and optimality near infinity in those exponent and order ranges, and also at orders three through seven for real exponents above two and at order two for real exponents above one.",
+      "motivation": "An elementary product sequence yields a candidate weight for the discrete inequality. The question is whether its bound admits a pointwise increase or a uniform multiplicative improvement on any tail, and whether equality at finite weighted energy forces the test sequence to vanish.",
+      "statement": "Is $\\tilde\\rho^{(\\ell,p)}$ an optimal discrete $p$-Hardy–Rellich–Birman weight for every positive integer $\\ell$ and every real $p>1$?\n\nFor a real sequence $w=(w_n)_{n\\ge\\ell}$, write\n$$\nE(u)=\\sum_{n=\\ell}^{\\infty}|(\\nabla^\\ell u)_n|^p,\\qquad\nW_w(u)=\\sum_{n=\\ell}^{\\infty}w_n|u_n|^p.\n$$\nBeing a weight means that $w_n\\ge0$ for all $n\\ge\\ell$ and $E(u)\\ge W_w(u)$ for every $u\\in H_0^\\ell$. Optimality requires all three properties below.\n\n1. **Criticality.** Every weight $v$ with $v_n\\ge w_n$ for all $n\\ge\\ell$ satisfies $v=w$.\n2. **Non-attainability.** If $u\\in H^\\ell$, $W_w(u)<\\infty$, and $E(u)=W_w(u)$, then $u=0$.\n3. **Optimality near infinity.** For every integer $m\\ge\\ell$ and every $\\varepsilon>0$, there is $u\\in H_0^m$ with $E(u)<(1+\\varepsilon)W_w(u)$.",
+      "title": "Štampach–Waclawek Conjecture 5.6(i) on optimality of the alternative Birman weight"
+    },
+    "zh": {
+      "contribution": "Lean 命题陈述完整阶数和指数范围内的第 (i) 项，明确给出替代权重、复值序列空间、权重不等式和三项最优性条件。不可达性覆盖所有满足有限等号条件的允许序列。",
+      "credit": "František Štampach 和 Jakub Waclawek 在第 28 页提出猜想 5.6 的第一项。注 5.5 给出一阶且实指数大于一时，以及任意正整数阶且整数指数至少为二时的完整最优性。定理 5.1 在这些情形及三至七阶且实指数大于二、二阶且实指数大于一时，给出权重性质、临界性、有限支撑下的不可达性和无穷远处最优性。",
+      "motivation": "由初等乘积序列可构造离散不等式的候选权重。猜想考察该权重能否逐点提高，能否在任意尾部统一乘上大于一的系数，以及加权和有限时取等号的试验序列是否只能为零。",
+      "statement": "对每个正整数 $\\ell$ 和每个实数 $p>1$，$\\tilde\\rho^{(\\ell,p)}$ 是否都是最优的离散 $p$-哈代–雷利希–比尔曼权重？\n\n对实序列 $w=(w_n)_{n\\ge\\ell}$，记\n$$\nE(u)=\\sum_{n=\\ell}^{\\infty}|(\\nabla^\\ell u)_n|^p,\\qquad\nW_w(u)=\\sum_{n=\\ell}^{\\infty}w_n|u_n|^p.\n$$\n$w$ 是权重，意即对所有 $n\\ge\\ell$ 有 $w_n\\ge0$，并且对每个 $u\\in H_0^\\ell$ 有 $E(u)\\ge W_w(u)$。最优性要求同时满足以下三项。\n\n1. **临界性。** 任何对所有 $n\\ge\\ell$ 都满足 $v_n\\ge w_n$ 的权重 $v$，必满足 $v=w$。\n2. **不可达性。** 若 $u\\in H^\\ell$，$W_w(u)<\\infty$，且 $E(u)=W_w(u)$，则 $u=0$。\n3. **无穷远处最优性。** 对每个整数 $m\\ge\\ell$ 和每个 $\\varepsilon>0$，存在 $u\\in H_0^m$ 使得 $E(u)<(1+\\varepsilon)W_w(u)$。",
+      "title": "Štampach–Waclawek 猜想 5.6(i) 关于替代比尔曼权重的最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065342-8328-StampachWaclawekAlternativeBirmanWeightOptimality",
+  "review_scope": {
+    "boundary_cases": "At order 1 the product is empty. The parameter vanishes below order and is positive at every index where the quotient is evaluated. The zero signed-power convention handles the entire admissible range, including 1 < p < 2. The tail cutoff includes m = order.",
+    "correspondence": {
+      "conclusion": "Weight status, criticality, full non-attainability and optimality near infinity hold together for the alternative weight.",
+      "correspondence": "The two language statements in manuscript.md agree with their admin.json versions. The manuscript uses shared sections for definitions and source attribution. Natural tail indices are a bijective reindexing, and a shared HasSum value encodes the finite equality.",
+      "definitions": "The same zero-extended complex test spaces, backward and forward differences, signed power, real product parameter, real weight, energy and weighted series are used throughout.",
+      "hypotheses": "The outer assumptions are positive integer order and real p > 1. Each inner test has its source-specific support, cutoff, convergence or competitor hypotheses.",
+      "reviewer": "site-review-zOtuwOf_k39CYNWBLAFXFa73xqsYrXivr6wYYU7xCVQ",
+      "scope": "The open question is part (i). Theorem 5.1, p. 26, and Remark 5.5, p. 28, are credited in their respective ranges. The registration labels Analysis, Functional analysis, Research paper and Conjecture fit this source and statement.",
+      "source_statement": "Štampach and Waclawek, arXiv:2605.25238v1, Conjecture 5.6(i), p. 28, with (2.16)–(2.17), p. 9, (2.2)–(2.3), pp. 3–4, and Definitions 2.1–2.2, pp. 4–5."
+    },
+    "dependencies": "The target imports Mathlib and uses its real powers, complex norm, finite support and series. The change from the previous manuscript commit replaces three iteration calls with a recursive helper applying the same map once per successor. The review is a static source comparison.",
+    "domains": "The exponent and weights are real. Test sequences are complex valued on the integers. The tail and admissible cutoffs are encoded by naturals because the order is positive.",
+    "nonvacuity": "Admissible orders and exponents exist, and every H_0^m admits nonzero single-index tests. Finite support ensures finite inequality sums. Non-attainability requires two convergent series, and strict near-infinity comparison excludes the zero test.",
+    "preparer": "site-publication-f39df9d8a5cbc569b987f89986af9a396ce15fd0",
+    "reviewer": "site-review-zOtuwOf_k39CYNWBLAFXFa73xqsYrXivr6wYYU7xCVQ",
+    "source_sha256": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949",
+    "target_digest": "8b7f0fce637bafe53aafffd620d9341f1ea11dc019cbcdf93531937183792641"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "František Štampach",
+      "Jakub Waclawek"
+    ],
+    "locator": "Conjecture 5.6(i), p. 28. The parameter sequence and weight are defined in (2.16)–(2.17), p. 9, using (2.2)–(2.3), pp. 3–4. Definitions 2.1–2.2, pp. 4–5, specify optimality.",
+    "path": "README.md",
+    "prior_credit": "František Štampach and Jakub Waclawek posed Conjecture 5.6(i) and established partial results in the same paper. Remark 5.5, p. 28, establishes full optimality for $\\ell=1$ and $p>1$, and for every positive integer order when $p\\ge2$ is an integer. Theorem 5.1, p. 26, proves that the sequence is a weight and is critical, non-attainable in $H_0^\\ell$, and optimal near infinity if $p\\ge2$ is an integer, if $\\ell\\in\\{3,4,5,6,7\\}$ and $p>2$, or if $\\ell\\in\\{1,2\\}$ and $p>1$.",
+    "revision": "f39df9d8a5cbc569b987f89986af9a396ce15fd0",
+    "sha256": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949"
+  },
+  "source_digest": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949",
+  "sources": {
+    "README.md": {
+      "sha256": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nprivate def birmanIterate {α : Type*} (f : α → α) : ℕ → α → α\n  | 0, x => x\n  | n + 1, x => f (birmanIterate f n x)\n\nprivate def birmanBackwardDifference {R : Type*} [Sub R]\n    (u : ℤ → R) (n : ℤ) : R :=\n  u n - u (n - 1)\n\nprivate noncomputable def birmanForwardDifference (u : ℤ → ℝ) (n : ℤ) : ℝ :=\n  u (n + 1) - u n\n\nprivate noncomputable def birmanSignedPower (x a : ℝ) : ℝ :=\n  if x = 0 then 0 else x * Real.rpow |x| (a - 1)\n\n-- Equation (2.16), with the product indexed by j + 1.\nprivate noncomputable def alternativeBirmanParameter (order : ℕ) (p : ℝ)\n    (n : ℤ) : ℝ :=\n  if n < 0 then 0\n  else\n    Real.rpow (n : ℝ) (1 - 1 / p) *\n      (Finset.range (order - 1)).prod (fun j => (n : ℝ) - ((j : ℝ) + 1))\n\n-- Tail index k stands for the original index n = order + k.\nprivate def birmanTailIndex (order k : ℕ) : ℤ :=\n  (order : ℤ) + (k : ℤ)\n\n-- Equations (2.3) and (2.17).\nprivate noncomputable def alternativeBirmanWeight (order : ℕ) (p : ℝ)\n    (k : ℕ) : ℝ :=\n  let n := birmanTailIndex order k\n  let g := alternativeBirmanParameter order p\n  let flux := fun m =>\n    birmanSignedPower (birmanIterate birmanBackwardDifference order g m) (p - 1)\n  (-1 : ℝ) ^ order * birmanIterate birmanForwardDifference order flux n /\n    Real.rpow (g n) (p - 1)\n\nprivate def birmanZeroBelow (start : ℕ) (u : ℤ → ℂ) : Prop :=\n  ∀ n : ℤ, n < (start : ℤ) → u n = 0\n\nprivate noncomputable def birmanEnergyTerm (order : ℕ) (p : ℝ)\n    (u : ℤ → ℂ) (k : ℕ) : ℝ :=\n  Real.rpow ‖birmanIterate birmanBackwardDifference order u (birmanTailIndex order k)‖ p\n\nprivate noncomputable def birmanWeightedTerm (order : ℕ) (p : ℝ)\n    (weight : ℕ → ℝ) (u : ℤ → ℂ) (k : ℕ) : ℝ :=\n  weight k * Real.rpow ‖u (birmanTailIndex order k)‖ p\n\n-- Definition 2.1.\nprivate def isBirmanWeight (order : ℕ) (p : ℝ) (weight : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ weight k) ∧\n    ∀ u : ℤ → ℂ, birmanZeroBelow order u → (Function.support u).Finite →\n      (∑' k, birmanWeightedTerm order p weight u k) ≤\n        (∑' k, birmanEnergyTerm order p u k)\n\n-- Definition 2.2. A shared real sum expresses equality with a finite right-hand side.\nprivate def isOptimalBirmanWeight (order : ℕ) (p : ℝ) (weight : ℕ → ℝ) : Prop :=\n  isBirmanWeight order p weight ∧\n    (∀ competitor : ℕ → ℝ, isBirmanWeight order p competitor →\n      (∀ k, weight k ≤ competitor k) → competitor = weight) ∧\n    (∀ (u : ℤ → ℂ) (total : ℝ), birmanZeroBelow order u →\n      HasSum (birmanWeightedTerm order p weight u) total →\n      HasSum (birmanEnergyTerm order p u) total → u = 0) ∧\n    ∀ (m : ℕ) (ε : ℝ), order ≤ m → 0 < ε →\n      ∃ u : ℤ → ℂ, birmanZeroBelow m u ∧ (Function.support u).Finite ∧\n        (∑' k, birmanEnergyTerm order p u k) <\n          (1 + ε) * (∑' k, birmanWeightedTerm order p weight u k)\n\n/-- Štampach and Waclawek, arXiv:2605.25238v1, Conjecture 5.6(i). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (order : ℕ) (p : ℝ), 0 < order → 1 < p →\n    isOptimalBirmanWeight order p (alternativeBirmanWeight order p)\n",
+    "state": "preparing",
+    "target_digest": "8b7f0fce637bafe53aafffd620d9341f1ea11dc019cbcdf93531937183792641"
+  },
+  "target_id": "proposition"
+}
