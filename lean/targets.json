@@ -24,6 +24,30 @@
           "value": "这一猜想检验由初等乘积构造的权重是否既无法逐点提高，也无法在任意尾部统一提高，并且在加权和有限时只有零序列能取等号。"
         }
       },
+      "review": {
+        "boundary_cases": "At order 1 the product is empty. The parameter vanishes below order and is positive at every index where the quotient is evaluated. The zero signed-power convention handles the entire admissible range, including 1 < p < 2. The tail cutoff includes m = order.",
+        "correspondence": {
+          "conclusion": "Weight status, criticality, full non-attainability and optimality near infinity hold together for the alternative weight.",
+          "correspondence": "The two language statements in manuscript.md agree with their admin.json versions. The manuscript uses shared sections for definitions and source attribution. Natural tail indices are a bijective reindexing, and a shared HasSum value encodes the finite equality.",
+          "definitions": "The same zero-extended complex test spaces, backward and forward differences, signed power, real product parameter, real weight, energy and weighted series are used throughout.",
+          "hypotheses": "The outer assumptions are positive integer order and real p > 1. Each inner test has its source-specific support, cutoff, convergence or competitor hypotheses.",
+          "reviewer": "site-review-zOtuwOf_k39CYNWBLAFXFa73xqsYrXivr6wYYU7xCVQ",
+          "scope": "The open question is part (i). Theorem 5.1, p. 26, and Remark 5.5, p. 28, are credited in their respective ranges. The registration labels Analysis, Functional analysis, Research paper and Conjecture fit this source and statement.",
+          "source_statement": "Štampach and Waclawek, arXiv:2605.25238v1, Conjecture 5.6(i), p. 28, with (2.16)–(2.17), p. 9, (2.2)–(2.3), pp. 3–4, and Definitions 2.1–2.2, pp. 4–5."
+        },
+        "dependencies": "The target imports Mathlib and uses its real powers, complex norm, finite support and series. The change from the previous manuscript commit replaces three iteration calls with a recursive helper applying the same map once per successor. The review is a static source comparison.",
+        "domains": "The exponent and weights are real. Test sequences are complex valued on the integers. The tail and admissible cutoffs are encoded by naturals because the order is positive.",
+        "evidence": {
+          "audit_sha256": "00b3609a6c1cd24414383027e7b0cf8d0319dbec349fee17a5f0cbd3416a10a3",
+          "owner_pull_request": 2,
+          "proposal_sha256": "2e291a646c0988ddb8845d883877d0f3a3fbfeb5ae8db1433b20ebed92a790a5"
+        },
+        "nonvacuity": "Admissible orders and exponents exist, and every H_0^m admits nonzero single-index tests. Finite support ensures finite inequality sums. Non-attainability requires two convergent series, and strict near-infinity comparison excludes the zero test.",
+        "preparer": "site-publication-f39df9d8a5cbc569b987f89986af9a396ce15fd0",
+        "reviewer": "site-review-zOtuwOf_k39CYNWBLAFXFa73xqsYrXivr6wYYU7xCVQ",
+        "source_sha256": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949",
+        "target_digest": "8b7f0fce637bafe53aafffd620d9341f1ea11dc019cbcdf93531937183792641"
+      },
       "source": {
         "authors": [
           "František Štampach",
@@ -35,7 +59,7 @@
         "revision": "f39df9d8a5cbc569b987f89986af9a396ce15fd0",
         "sha256": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8b7f0fce637bafe53aafffd620d9341f1ea11dc019cbcdf93531937183792641"
     }
   }

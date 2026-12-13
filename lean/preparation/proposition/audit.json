@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order 1 and p = 2 are included. Order 0 and p = 1 are excluded. Real p in (1, 2) is included.",
+      "clause": "parameters-and-target",
+      "conclusion": "The target asserts full optimality of the alternative weight at every admissible pair.",
+      "definitions": "The alternative weight is the input to isOptimalBirmanWeight in wishpool_target_prop.",
+      "dependencies": "alternativeBirmanWeight and isOptimalBirmanWeight unpack the formula and the four conjuncts.",
+      "hypotheses": "The only outer mathematical assumptions are 0 < order and 1 < p.",
+      "nonvacuity": "The guards apply, for example, at order 2 and p = 3/2, where Theorem 5.1(iii) gives only the listed partial properties.",
+      "quantifiers": "All positive integer orders and all real p greater than 1.",
+      "scope_and_credit": "Štampach and Waclawek, arXiv:2605.25238v1, p. 28, Conjecture 5.6(i). Parts (ii) and (iii) have separate conclusions outside the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The support may contain the index m itself. All negative indices vanish for every allowed cutoff.",
+      "clause": "sequence-spaces",
+      "conclusion": "The Lean test spaces have exactly the zero extension and support conditions in the text.",
+      "definitions": "birmanZeroBelow m is membership in H^m. Adding finite Function.support yields H_0^m. The same predicates are applied at order in isBirmanWeight.",
+      "dependencies": "Target.lean also uses birmanZeroBelow without finite support in non-attainability and with finite support at m in near-infinity optimality.",
+      "hypotheses": "Only the vanishing condition defines H^m. Finite support is required when the clause uses H_0^m.",
+      "nonvacuity": "A sequence supported at the cutoff with value 1 there gives a nonzero member of each H_0^m.",
+      "quantifiers": "For every admissible order and integer cutoff m at least that order, sequences range over all functions from the integers to the complex numbers.",
+      "scope_and_credit": "These spaces come from §2.1, p. 4. The conjecture uses the complex sequence setting of the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity is used at zero iterations. The signed power at zero is zero, including when p − 2 is negative.",
+      "clause": "differences-and-signed-power",
+      "conclusion": "The operators and the signed power used in the alternative weight agree with equations (2.2) and (2.3).",
+      "definitions": "The backward difference subtracts the value at n − 1. The forward difference subtracts the value at n from the value at n + 1. birmanIterate composes the same map once at each successor step.",
+      "dependencies": "birmanIterate, subtraction on real or complex values, and Real.rpow on absolute values.",
+      "hypotheses": "The signed-power branch uses a real input because it acts on iterated differences of the real parameter sequence.",
+      "nonvacuity": "The iteration rules apply to both real parameter sequences and complex test sequences. A nonzero real input to the signed power retains its sign.",
+      "quantifiers": "The differences are pointwise on integer indices. The signed power is used at a = p − 1 > 0.",
+      "scope_and_credit": "Equation (2.3) allows a complex signed power. Its application to the real parameter is captured by the real restriction used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The value at n = 0 is zero. The product vanishes at n = 1 through order − 1 and is empty with value 1 at order 1.",
+      "clause": "parameter-sequence",
+      "conclusion": "The real parameter alternativeBirmanParameter is the sequence defined in (2.16).",
+      "definitions": "The branch for n < 0 gives zero. Otherwise j in Finset.range (order − 1) corresponds to j + 1 in the product over 1 through order − 1.",
+      "dependencies": "Real.rpow, the cast of integer indices to reals, and the finite product.",
+      "hypotheses": "Order is positive and p > 1, so 1 − 1/p is positive.",
+      "nonvacuity": "For every n at least order, the real power and every factor are positive.",
+      "quantifiers": "The parameter is defined at every integer n for each admissible pair.",
+      "scope_and_credit": "This is the alternative product parameter in (2.16), p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the numerator uses the stipulated extension of the parameter through the iterated differences. At every such k the denominator is positive.",
+      "clause": "alternative-weight",
+      "conclusion": "alternativeBirmanWeight gives equation (2.17) with the numerator from equation (2.3).",
+      "definitions": "Take the backward difference order times, apply the pointwise signed power p − 1, take the forward difference order times, multiply by (−1)^order and divide by the parameter to power p − 1.",
+      "dependencies": "birmanTailIndex, alternativeBirmanParameter, birmanIterate, the two differences and birmanSignedPower.",
+      "hypotheses": "Order is positive and p > 1. The expression defining the weight has no additional positivity assumptions on its numerator.",
+      "nonvacuity": "The tail starts at n = order where all factors of the parameter are positive, so Lean’s total division at zero cannot affect a tail value.",
+      "quantifiers": "Natural k ranges over exactly the original integer indices n at least order via n = order + k.",
+      "scope_and_credit": "Equations (2.3) and (2.16)–(2.17), pp. 4 and 9. Weight nonnegativity is part of the conjectured conclusion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The energy at n = order can depend on values below order via the backward difference. When u has finite support each energy term can be nonzero only at indices obtained by shifting its support by 0 through order.",
+      "clause": "energy-and-weighted-sums",
+      "conclusion": "The summands agree by the bijection k ↦ order + k. The subsequent sums use that whole tail.",
+      "definitions": "birmanEnergyTerm and birmanWeightedTerm are the individual terms of E(u) and W_w(u). The complex norm is the ordinary modulus.",
+      "dependencies": "birmanTailIndex, birmanBackwardDifference, birmanIterate, the complex norm and Real.rpow.",
+      "hypotheses": "The weight and near-infinity inequalities use finitely supported u. In non-attainability the common value is expressed by two HasSum predicates.",
+      "nonvacuity": "Both series are finite sums in the finite-support tests. The separate HasSum conditions impose actual convergence for the equality case.",
+      "quantifiers": "Both sums range over n ≥ order, for a real weight sequence and a complex test sequence.",
+      "scope_and_credit": "These are the summands in (2.4) in Definition 2.1 and in the comparisons in Definition 2.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tail value is checked and the zero test gives equality at zero.",
+      "clause": "weight-predicate",
+      "conclusion": "The weighted sum is at most the energy sum. isOptimalBirmanWeight requires isBirmanWeight as its first conjunct.",
+      "definitions": "isBirmanWeight is the conjunction of pointwise nonnegativity and the energy bound for finite-support tests.",
+      "dependencies": "The two summands, the tail indexing, birmanZeroBelow and Function.support.",
+      "hypotheses": "The candidate is real valued. Tests vanish below order and have finite support.",
+      "nonvacuity": "All finitely supported tests have finite sums, including the nonzero single-index tests.",
+      "quantifiers": "Every tail weight value is tested and every complex finitely supported test in H_0^order is covered.",
+      "scope_and_credit": "Definition 2.1, p. 4, supplies both requirements for weight status.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pointwise condition includes k = 0 and permits equality at any index.",
+      "clause": "criticality",
+      "conclusion": "The competitor equals the candidate as a function on the entire tail.",
+      "definitions": "A competitor must satisfy the same isBirmanWeight predicate for the same order and exponent.",
+      "dependencies": "isBirmanWeight and the reindexing of the full tail.",
+      "hypotheses": "The competitor is a weight and its values are at least the target weight values pointwise.",
+      "nonvacuity": "The candidate itself qualifies once weight status holds. Any genuine pointwise increase that also qualified would contradict criticality.",
+      "quantifiers": "Every real competitor on the tail is considered, and domination is quantified over every tail index.",
+      "scope_and_credit": "Definition 2.2(i), p. 5, is a pointwise maximality statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero sequence has common total zero. Infinitely supported sequences are included when they satisfy the two sum hypotheses.",
+      "clause": "non-attainability",
+      "conclusion": "The entire sequence u is zero.",
+      "definitions": "The two HasSum predicates express finite convergence of the weighted series and energy series to the same real number.",
+      "dependencies": "Both term definitions, birmanZeroBelow, HasSum and nonnegativity of the terms for a weight.",
+      "hypotheses": "The sequence vanishes below order. Both sums must converge to the given common total. In the source, equality with the finite weighted sum forces the energy sum to be finite as well.",
+      "nonvacuity": "The common-sum hypotheses enforce the equality premise even on the infinite-support domain. A value assigned by tsum to a divergent series cannot supply a HasSum witness.",
+      "quantifiers": "Every complex u in H^order and every real common sum are covered.",
+      "scope_and_credit": "This is the full Definition 2.2(ii), p. 5. Theorem 5.1 proves the separately defined H_0^order version in its listed ranges.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The condition includes m = order and arbitrarily small positive real ε.",
+      "clause": "near-infinity",
+      "conclusion": "The test satisfies the strict inequality E(u) < (1 + ε) W_w(u).",
+      "definitions": "Zero below m and finite support encode H_0^m. Both sums still start at order.",
+      "dependencies": "Both term definitions and the finite-support test conditions make the two tsum values actual finite sums.",
+      "hypotheses": "The natural cutoff ranges over all allowed integer cutoffs because m ≥ order > 0.",
+      "nonvacuity": "The zero test gives 0 < 0 and therefore cannot witness this clause. Nonnegative energy and positive 1 + ε force W_w(u) > 0 for any witness.",
+      "quantifiers": "For every cutoff m ≥ order and every real ε > 0 there exists a complex test sequence.",
+      "scope_and_credit": "Definition 2.2(iii), p. 5, concerns multiplicative improvement on every tail.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2e291a646c0988ddb8845d883877d0f3a3fbfeb5ae8db1433b20ebed92a790a5",
+  "repository": "lean4human/L4H-20261210-065342-8328-StampachWaclawekAlternativeBirmanWeightOptimality",
+  "reviewer_operation": "site-review-zOtuwOf_k39CYNWBLAFXFa73xqsYrXivr6wYYU7xCVQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Conjecture 5.6(i) explicitly names the alternative weight from (2.16)–(2.17) for every positive integer order and every real p > 1. Definitions 2.1–2.2 expand the conclusion into exactly the four predicates reviewed here. The PDF confirms the authors, locators and distinct ranges of the prior results. Both manuscript statements occur verbatim in admin.json. The English assumptions and source occur in the shared manuscript sections, and their Chinese admin translations preserve the same definitions and citations. The manuscript and target match the two blobs at the fixed revision byte for byte. admin.json contains the same Lean text, and its SHA-256 matches context.json. Comparison with e7b30268f45f820049f3e92abb068cb1462eaa74 shows that the iteration repair preserves the number and direction of the differences in all three uses.",
+  "source_digest": "a69196f09324d9c8046ffa2c2c4be767d674e65b129fe26ec5d4ac0d74605949",
+  "target_id": "proposition"
+}
